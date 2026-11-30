@@ -1,0 +1,12 @@
+#map { 
+    height: 750px; 
+}
+
+html {}
+
+body {
+    display: grid;
+    grid-template-rows:  100px 1fr;
+}
+
+h1{}
