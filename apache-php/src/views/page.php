@@ -18,6 +18,7 @@
  
 <h1> Test page web</h1>
 <p>bjrezijl</p>
+<p>chaaaaaaaat!</p>
 <h1>MAP :</h1>
     <div id="map"></div>
 
