@@ -9,5 +9,8 @@ body {
     display: grid;
     grid-template-rows:  100px 1fr;
 }
+#aaaaa {
+    grid-template-columns: 1fr 150px;
+}
 
 h1{}

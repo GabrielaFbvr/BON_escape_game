@@ -15,12 +15,15 @@
 </head>
 
 <body>
- 
-<h1> Test page web</h1>
-<p>bjrezijl</p>
-<p>chaaaaaaaat!</p>
-<h1>MAP :</h1>
+    <div id="bandeau_haut">
+        <h1> Test page web</h1>
+    </div>
+
+    <div id="aaaaa">
+    <div id="bandeau_cote">
+    </div>
     <div id="map"></div>
+    </div>
 
 <script src="assets/javascript.js"></script>
 </body>
