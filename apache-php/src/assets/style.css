@@ -9,12 +9,12 @@ body {
     grid-template-columns: 150px 1fr ;
 }
 #map {
-    columns : 0;
+    columns : 1;
     height: 750px;
     width: 100%; 
 }
 #bandeau_cote {
-    columns : 1;
+    columns : 0;
     background-color : gray;
 }
 
