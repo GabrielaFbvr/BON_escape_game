@@ -20,7 +20,19 @@
     </div>
 
     <div id="aaaaa">
-        <div id="bandeau_cote">
+        <div id="inventaire">
+            <li>obj1 :
+                <img src="assets/images/pingouin.png" width="<?=120?>" height="<?=120?>" ></img>
+            </li>
+            <li>obj2 :
+                <img src="assets/images/plumes.png" width="<?=120?>" height="<?=120?>" ></img>
+            </li>
+            <li>obj3 :
+                <img src="assets/images/pingouin.png" width="<?=120?>" height="<?=120?>" ></img>
+            </li>
+            <li>obj4 :
+                <img src="assets/images/pingouin.png" width="<?=120?>" height="<?=120?>" ></img>
+            </li>
         </div>
         <div id="map"></div>
     </div>

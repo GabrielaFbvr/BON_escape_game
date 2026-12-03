@@ -15,9 +15,9 @@ body {
     max-height : 100px;
     display: grid;
     grid-template-columns: 150px 1fr;
-    background-color: rgb(122, 144, 193);
+    background-color: rgb(6, 6, 69);
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: space-around;
 }
 
@@ -31,22 +31,24 @@ body {
     columns : 1;
     height: 600px;
 }
-#bandeau_cote {
+#inventaire {
     font-family: 'Barrio', sans-serif;
     columns : 2;
     background-color : rgb(41, 56, 192);
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    flex-direction: column;
+    justify-content: space-around;
 }
 
 li {
   list-style: none;
   margin: 0 10px;
-  color: rgb(32, 102, 15);
+  color: rgb(0, 0, 0);
+  background-color : rgb(128, 147, 228) ;
+  border: solid 4px rgb(10, 10, 108);
 }
 
 
 h1{
-    color: blue;
+    color: rgb(41, 56, 192);
 }
