@@ -2,19 +2,19 @@ html {}
 
 body {
     display: grid;
-    grid-template-rows:  100px 1fr;
+    grid-template-rows:  5% 95%;
 }
 #aaaaa {
     display: grid;
-    grid-template-columns: 150px 1fr ;
+    grid-template-columns: 1fr 150px;
 }
 #map {
-    columns : 1;
+    columns : 0;
     height: 750px;
     width: 100%; 
 }
 #bandeau_cote {
-    columns : 0;
+    columns : 1;
     background-color : gray;
 }
 
