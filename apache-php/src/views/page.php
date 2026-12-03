@@ -20,9 +20,9 @@
     </div>
 
     <div id="aaaaa">
-    <div id="bandeau_cote">
-    </div>
-    <div id="map"></div>
+        <div id="bandeau_cote">
+        </div>
+        <div id="map"></div>
     </div>
 
 <script src="assets/javascript.js"></script>
