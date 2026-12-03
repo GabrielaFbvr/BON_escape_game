@@ -14,6 +14,7 @@ var marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L
 var marker_laitiere = L.marker([52.36057417931601, 4.885218799816946],{icon: L.icon({iconUrl: 'assets/images/laitiere.png',iconSize: [60, 90],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
 var marker_objet_bar_chat = L.marker([48.85594365100632, 2.37180140864734],{icon: L.icon({iconUrl: 'assets/images/bar_chat.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
 var marker_objet_pingouin = L.marker([51.535496530129286, -0.15251644806522746],{icon: L.icon({iconUrl: 'assets/images/pingouin.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+var marker_chat_anglais = L.marker([48.636260096802594, -1.511399216963666],{icon: L.icon({iconUrl: 'assets/images/chat_anglais.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
 
 
 
