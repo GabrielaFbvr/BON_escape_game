@@ -10,9 +10,13 @@ var OpenStreetMap_HOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{
 
 
 //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
-var marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L.icon({iconUrl: 'assets/chat.png',iconSize: [60, 100],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
-var marker_laitiere = L.marker([52.36057417931601, 4.885218799816946],{icon: L.icon({iconUrl: 'assets/laitiere.png',iconSize: [60, 90],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
-var marker_objet_bar_chat = L.marker([48.85594365100632, 2.37180140864734],{icon: L.icon({iconUrl: 'assets/bar_chat.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+var marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L.icon({iconUrl: 'assets/images/chat.png',iconSize: [60, 100],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+var marker_laitiere = L.marker([52.36057417931601, 4.885218799816946],{icon: L.icon({iconUrl: 'assets/images/laitiere.png',iconSize: [60, 90],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+var marker_objet_bar_chat = L.marker([48.85594365100632, 2.37180140864734],{icon: L.icon({iconUrl: 'assets/images/bar_chat.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+var marker_objet_pingouin = L.marker([51.535496530129286, -0.15251644806522746],{icon: L.icon({iconUrl: 'assets/images/pingouin.png',iconSize: [60, 70],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
+
+
+
 
 var polygon1 = L.polygon([
     [49.60285160319774, 2.4396040741859237],
@@ -67,6 +71,20 @@ var polygon3 = L.polygon([
 //____________________________________________________________________________________________________________
 //____________________________________________________________________________________________________________
 //
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Vue.createApp({
     data() {
         return {
