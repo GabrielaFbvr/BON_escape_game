@@ -1,21 +1,40 @@
-html {}
+html {
+    margin: 0 auto;
+    background-color: rgb(4, 2, 51);
+}
 
 body {
+    margin: 0 auto;
     display: grid;
-    grid-template-rows:  5% 95%;
+    grid-template-rows:  75px 1fr;
 }
-#aaaaa {
+#bandeau_haut {
+    text-align: center;
+    font-family: 'Barrio', sans-serif;
+    grid-row: 1;
+    max-height : 100px;
     display: grid;
-    grid-template-columns: 1fr 150px;
+    grid-template-columns: 150px 1fr;
+    background-color: rgb(122, 144, 193);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+#aaaaa {
+    grid-row : 2;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    background-color: rgb(155, 179, 22);
 }
 #map {
-    columns : 0;
-    height: 750px;
-    width: 100%; 
+    columns : 1;
+    height: 600px;
 }
 #bandeau_cote {
-    columns : 1;
-    background-color : gray;
+    font-family: 'Barrio', sans-serif;
+    columns : 2;
+    background-color : rgb(41, 56, 192);
 }
 
 h1{
