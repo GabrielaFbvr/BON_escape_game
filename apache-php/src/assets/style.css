@@ -1,0 +1,54 @@
+html {
+    margin: 0 auto;
+    background-color: rgb(4, 2, 51);
+}
+
+body {
+    margin: 0 auto;
+    display: grid;
+    grid-template-rows:  75px 1fr;
+}
+#bandeau_haut {
+    text-align: center;
+    font-family: 'Barrio', sans-serif;
+    grid-row: 1;
+    max-height : 100px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    background-color: rgb(6, 6, 69);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+#aaaaa {
+    grid-row : 2;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    background-color: rgb(155, 179, 22);
+}
+#map {
+    columns : 1;
+    height: 600px;
+}
+#inventaire {
+    font-family: 'Barrio', sans-serif;
+    columns : 2;
+    background-color : rgb(41, 56, 192);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+li {
+  list-style: none;
+  margin: 0 10px;
+  color: rgb(0, 0, 0);
+  background-color : rgb(128, 147, 228) ;
+  border: solid 4px rgb(10, 10, 108);
+}
+
+
+h1{
+    color: rgb(41, 56, 192);
+}
