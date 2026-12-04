@@ -15,10 +15,12 @@
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
 </head>
 
+<p>Pseudo: <input type="text" name="user"> <button>ok</button></p>
+
 <body>
     <div id="entete">
         <h1> Test page web</h1>
-        <p>Username: <input type="text" name="user"></p>
+        <p>Pseudo: {{pseudo}}</p>
         <p>Indice : <input id="triche" type="checkbox" v-model="triche"></p> 
         <p>chrono ici</p>
     </div>

@@ -103,6 +103,7 @@ var polygone3 = L.polygon([
 Vue.createApp({
     data() {
         return {
+            pseudo : '';
             triche : true;
         };
     },

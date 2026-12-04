@@ -17,9 +17,9 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
+    align-items: center;
 }
 #entete p {
-    margin: 0 auto;
     font-family: 'Acme', sans-serif;
     color: rgb(149, 183, 255);
 }
