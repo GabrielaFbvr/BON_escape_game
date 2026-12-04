@@ -89,10 +89,15 @@ var polygon3 = L.polygon([
 Vue.createApp({
     data() {
         return {
+            triche : true;
         };
     },
     computed: {
-    },
+        tricheactive () {
+            if (this.triche) {
+            } else {
+            }
+        },
     methods: {
     }
 }).mount('#entete');

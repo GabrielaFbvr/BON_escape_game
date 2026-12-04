@@ -15,8 +15,19 @@
 </head>
 
 <body>
-    <div id="bandeau_haut">
+    <div id="entete">
         <h1> Test page web</h1>
+        <label>Username: <input type="text" name="user"></label>
+        <p>Indice :</p> 
+        <input id="triche" type="checkbox" v-model="triche">
+        <p>chrono ici</p>
+    </div>
+    
+    <div id="top10">
+        <tr>
+            <td>Username :</td>
+            <td>Score :</td>
+        </tr>
     </div>
 
     <div id="aaaaa">
