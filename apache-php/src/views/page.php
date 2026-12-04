@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.bunny.net/css?family=acme:400" rel="stylesheet" />
     <title>Escape-game</title>
      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -17,17 +18,9 @@
 <body>
     <div id="entete">
         <h1> Test page web</h1>
-        <label>Username: <input type="text" name="user"></label>
-        <p>Indice :</p> 
-        <input id="triche" type="checkbox" v-model="triche">
+        <p>Username: <input type="text" name="user"></p>
+        <p>Indice : <input id="triche" type="checkbox" v-model="triche"></p> 
         <p>chrono ici</p>
-    </div>
-    
-    <div id="top10">
-        <tr>
-            <td>Username :</td>
-            <td>Score :</td>
-        </tr>
     </div>
 
     <div id="aaaaa">
@@ -48,6 +41,12 @@
         <div id="map"></div>
     </div>
 
+    <div id="top10">
+        <tr>
+            <td>Username :</td>
+            <td>Score :</td>
+        </tr>
+    </div>
 <script src="assets/javascript.js"></script>
 </body>
 </html>

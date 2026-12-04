@@ -9,9 +9,6 @@ body {
     grid-template-rows:  75px 1fr;
 }
 #entete {
-    text-align: center;
-    font-family: 'Barrio', sans-serif;
-    color: white;
     grid-row: 1;
     max-height : 100px;
     display: grid;
@@ -20,6 +17,15 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
+}
+#entete p {
+    margin: 0 auto;
+    font-family: 'Acme', sans-serif;
+    color: rgb(149, 183, 255);
+}
+#entete label {
+    font-family: 'Acme', sans-serif;
+    color: rgb(149, 183, 255);
 }
 
 #aaaaa {
@@ -33,7 +39,7 @@ body {
     height: 600px;
 }
 #inventaire {
-    font-family: 'Barrio', sans-serif;
+    font-family: 'Acme', sans-serif;
     columns : 2;
     background-color : rgb(41, 56, 192);
     display: flex;
