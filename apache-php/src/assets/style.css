@@ -11,6 +11,7 @@ body {
 #entete {
     text-align: center;
     font-family: 'Barrio', sans-serif;
+    color: white;
     grid-row: 1;
     max-height : 100px;
     display: grid;
