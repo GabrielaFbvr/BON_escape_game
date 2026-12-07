@@ -15,13 +15,17 @@
     <script src="https://cdn.jsdelivr.net/npm/vue"></script>
 </head>
 
+
+<div id="app">
+
 <p>Pseudo: <input type="text" name="user"> <button>ok</button></p>
 
 <body>
     <div id="entete">
         <h1> Test page web</h1>
         <p>Pseudo: {{pseudo}}</p>
-        <p>Indice : <input id="triche" type="checkbox" v-model="triche"></p> 
+        <p>Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
+        
         <p>chrono ici</p>
     </div>
 
@@ -49,6 +53,9 @@
             <td>Score :</td>
         </tr>
     </div>
+
+
+</div>
 <script src="assets/javascript.js"></script>
 </body>
 </html>

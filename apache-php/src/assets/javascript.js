@@ -2,19 +2,19 @@
 //____________________________________________________________________________________________________________
 //Charger la carte
 
-var map = L.map('map').setView([48.85, 2.35], 10);
+var map = L.map('map').setView([48.85, 2.35], 6);
 var OpenStreetMap_HOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
 	maxZoom: 19,
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
 }).addTo(map);
 
-L.tileLayer.wms('http://localhost:8080/geoserver/Escape/wms', {
-  layers: 'Escape:points',
-  styles: 'Escape:heatmap',
-  format: 'image/png',
-  transparent: true,
-  env: 'radius:50'
-}).addTo(map);
+var heatmap = L.tileLayer.wms('http://localhost:8080/geoserver/Escape/wms', {
+                layers: 'Escape:points',
+                styles: 'Escape:heatmap',
+                format: 'image/png',
+                transparent: true,
+                env: 'radius:50'
+                })
 
 
 //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
@@ -104,23 +104,26 @@ var polygone3 = L.polygon([
 
 
 
-
-
-
-
 Vue.createApp({
     data() {
         return {
-            pseudo : '';
-            triche : true;
+            pseudo: '',
+            triche:false,
         };
     },
+
     computed: {
-        tricheactive () {
-            if (this.triche) {
-            } else {
-            }
-        },
+
+    },
+
     methods: {
+        tricheactive(){
+            if (this.triche===true) {
+                heatmap.addTo(map);
+            }else{
+                map.removeLayer(heatmap);
+            }
+        }
     }
 }).mount('#entete');
+
