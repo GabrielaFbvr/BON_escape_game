@@ -8,6 +8,14 @@ var OpenStreetMap_HOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{
 	attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
 }).addTo(map);
 
+L.tileLayer.wms('http://localhost:8080/geoserver/Escape/wms', {
+  layers: 'Escape:points',
+  styles: 'Escape:heatmap',
+  format: 'image/png',
+  transparent: true,
+  env: 'radius:50'
+}).addTo(map);
+
 
 //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
 var marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L.icon({iconUrl: 'assets/images/chat.png',iconSize: [60, 100],popupAnchor: [0, -90]})}).addTo(map).bindPopup('Enigme à rajouter');
