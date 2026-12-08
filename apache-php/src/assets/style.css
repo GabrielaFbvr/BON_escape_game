@@ -34,6 +34,18 @@ body {
     grid-template-columns: 150px 1fr;
     background-color: rgb(155, 179, 22);
 }
+
+#stay {position: fixed;
+    top: 300px;
+    left: 300px;
+
+
+    background-color: rgb(128, 147, 228);
+    border: solid 4px rgb(10, 10, 108);
+    border-radius: 10px;
+    z-index: 9999; /* pour le mettre tout au dessus dessus la carte même*/
+}
+
 #map {
     columns : 1;
     height: 600px;
@@ -62,3 +74,4 @@ li {
 h1{
     color: rgb(41, 56, 192);
 }
+

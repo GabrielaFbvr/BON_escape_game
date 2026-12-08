@@ -16,7 +16,7 @@
 </head>
 
 
-<div id="app">
+
 
 <p>Pseudo: <input type="text" name="user"> <button>ok</button></p>
 
@@ -27,7 +27,18 @@
         <p>Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
         <p>chrono ici</p>
+
+
+        <div id="stay" v-if="bouton_initialisation">
+        <!-- ps on pourra rajouter d'autre fonction à lancé ici dans le submit!!!-->
+        <form action=""  @submit.prevent="cache_bloc_depart() ; afficheobjetzoom()"> 
+        <p> Explication et contexte du jeux : ici vous devrez blablabla</p>
+        <button>J'ai compris on peut commencer</button>
+        </form>
+        </div>s
+
     </div>
+
 
     <div id="aaaaa">
         <div id="inventaire">
@@ -55,7 +66,19 @@
     </div>
 
 
-</div>
+
+
+
+
+
+
+
+
+
+
+
+
 <script src="assets/javascript.js"></script>
 </body>
+
 </html>
