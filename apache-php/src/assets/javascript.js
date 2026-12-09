@@ -31,6 +31,8 @@ Vue.createApp({
                         env: 'radius:50'
                         });
 
+    
+        
         //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
         this.marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L.icon({iconUrl: 'assets/images/chat.png',iconSize: [60, 100],popupAnchor: [0, -90]})});
         this.marker_laitiere = L.marker([52.36057417931601, 4.885218799816946],{icon: L.icon({iconUrl: 'assets/images/laitiere.png',iconSize: [60, 90],popupAnchor: [0, -90]})});
@@ -105,7 +107,22 @@ Vue.createApp({
             this.bouton_initialisation = false
         },
 
-        
+        ajouter_objets() { 
+              //points.clearLayers();
+              fetch('http://localhost:1234/api/objets')
+              .then(function (reponseHttp) {
+                return reponseHttp.json();
+              })
+
+              .then(function (result) {
+                // result (le résultat au format JSON: un objet JS)
+                console.log(result)
+                //points.addData(result);                
+              }) 
+          },
+
+
+
         afficheobjetzoom(){
             /*var zoom_carte=this.carte.getZoom()*/
             if (this.carte.getZoom() > 13){

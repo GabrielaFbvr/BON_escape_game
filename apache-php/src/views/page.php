@@ -31,7 +31,7 @@
 
         <div id="stay" v-if="bouton_initialisation">
         <!-- ps on pourra rajouter d'autre fonction à lancé ici dans le submit!!!-->
-        <form action=""  @submit.prevent="cache_bloc_depart() ; afficheobjetzoom()"> 
+        <form action=""  @submit.prevent="cache_bloc_depart() ; ajouter_objets() ; afficheobjetzoom()"> 
         <p> Explication et contexte du jeux : ici vous devrez blablabla</p>
         <button>J'ai compris on peut commencer</button>
         </form>
