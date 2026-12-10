@@ -12,6 +12,10 @@ Vue.createApp({
             pseudo: '',
             triche:false,
             bouton_initialisation:true,  /* on met une valeur False à cette variable pour pouvoir afficher le bloc de texte qui explique l'escape game */
+            bouton_initialisation2:true,
+            chrono : '',
+            partie_commencee: false,
+            partie_finie: false,
         };
     },
 
@@ -83,7 +87,6 @@ Vue.createApp({
 
 
     computed: {
-
     },
 
 
@@ -96,6 +99,11 @@ Vue.createApp({
             }
         }
         ,
+
+        cache_bloc_depart2(){
+            this.bouton_initialisation2 = false;
+            this.partie_commencee = true
+        },
         cache_bloc_depart(){
             this.bouton_initialisation = false
         },
@@ -127,7 +135,7 @@ Vue.createApp({
 
 
 
-        afficheobjetzoom(){
+        afficheobjetzoom() {
             /*var zoom_carte=this.carte.getZoom()*/
             if (this.carte.getZoom() > 13){
                 
@@ -149,10 +157,22 @@ Vue.createApp({
                 this.carte.removeLayer(marqueurs.Pingouin);
                 
             }
-        
-
         }
+
+        /*lancer_chrono() {
+            console.time()
+            this.chrono = time()
+            if (this.partie_finie=true){
+                consol.timeEnd()
+                this.chrono = timeEnd()
+            }
+        }*/
+
     },
 
 }).mount('#entete');
+
+
+//<p>Pseudo: <input type="text" name="pseudo"> <button>ok</button></p>
+
 

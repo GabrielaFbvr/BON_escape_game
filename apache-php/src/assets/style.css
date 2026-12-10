@@ -19,7 +19,7 @@ body {
     justify-content: space-around;
     align-items: center;
 }
-#entete p {
+#entete .textentete {
     font-family: 'Acme', sans-serif;
     color: rgb(149, 183, 255);
 }
@@ -37,13 +37,23 @@ body {
 
 #stay {position: fixed;
     top: 300px;
-    left: 300px;
+    left: 500px;
+    width : 350px;
+    height : 100px;
+    padding: 10px;
 
-
+    font-family: 'Acme', sans-serif;
+    color: rgb(23, 23, 137);
     background-color: rgb(128, 147, 228);
-    border: solid 4px rgb(10, 10, 108);
+    border: solid 4px rgb(149, 183, 255);
     border-radius: 10px;
     z-index: 9999; /* pour le mettre tout au dessus dessus la carte même*/
+}
+#buttonss {
+    margin: 0 auto;
+    font-family: 'Acme', sans-serif;
+    color: rgb(123, 132, 186);
+    background-color : rgb(61, 79, 159) ;
 }
 
 #map {
@@ -59,12 +69,18 @@ body {
     justify-content: space-around;
 }
 
+#titre_inventaire {
+    margin: 0 10px;
+    color: rgb(0, 0, 0);
+}
 li {
-  list-style: none;
-  margin: 0 10px;
-  color: rgb(0, 0, 0);
-  background-color : rgb(128, 147, 228) ;
-  border: solid 4px rgb(10, 10, 108);
+    list-style: none;
+    width : 120px;
+    height : 120px;
+    margin: 0 10px;
+    color: rgb(0, 0, 0);
+    background-color : rgb(128, 147, 228) ;
+    border: solid 4px rgb(10, 10, 108);
 }
 
 #top10 {
