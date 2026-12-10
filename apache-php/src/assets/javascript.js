@@ -4,7 +4,7 @@
 /*
 ATTENTION TOUT CE QU'ON VEUX ETRE IMPACTÉ PAR VUE DOIT ETRE DANS #ENTETE
 */
-
+var marqueurs = {};
 
 Vue.createApp({
     data() {
@@ -83,6 +83,7 @@ Vue.createApp({
 
         // pour écouter le niveau de zoom à chaque changement et l'envoie à la focntion:
         this.carte.on('zoomend', this.afficheobjetzoom);
+        
     },
 
 
@@ -110,27 +111,26 @@ Vue.createApp({
 
         ajouter_objets() { 
               //points.clearLayers();
-              marqueurs = {}; //initialise la liste de marqueur
+              //marqueurs = {}; //initialise la liste de marqueur
               fetch('http://localhost:1234/api/objets')
               .then(function (reponseHttp) {
                 return reponseHttp.json();
               })
 
-              .then(function (result) {
+              .then(result => { //n'a pas de this à elle. Elle utilise celui de l'endroit où elle est écrite, ici ajouter_objet
                 // result (le résultat au format JSON: un objet JS)
-                console.log(result)
                 //points.addData(result); 
                 //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
                 result.objets.forEach((objet) => {
                     marqueur = L.marker([objet.latitude, objet.longitude],{icon: L.icon({iconUrl: objet.icone, iconSize: objet.taille_objet ,popupAnchor: [0, -90]})});
                     marqueurs[objet.name] = Vue.markRaw(marqueur); //range le marqueur dans l'objet marqueurs
 
-                })
-                console.log(marqueurs)
-                console.log(marqueurs.ChatAnglais)
-        // PEUT ETRE METTRE TOUT LES OBJETS DANS UN BOUVLE ET BOUCLER DESSUS POUR AFFICHAGE (C'EST DU BONUS JE PENSE)
+                });
+                 // appel ces méthodse juste après pour que les objets soit créer avant 
+                this.afficheobjetzoom();
+                this.etape_bar_chat();
                
-              }) 
+              }) ;
           },
 
 
@@ -138,18 +138,15 @@ Vue.createApp({
         afficheobjetzoom() {
             /*var zoom_carte=this.carte.getZoom()*/
             if (this.carte.getZoom() > 13){
-                
-                
-                marqueurs.ChatNoir.addTo(this.carte).bindPopup('Enigme à rajouter');
-                marqueurs.ChatAnglais.addTo(this.carte).bindPopup('Enigme à rajouter');
-                marqueurs.Laitiere.addTo(this.carte).bindPopup('Enigme à rajouter');
-                marqueurs.BarChat.addTo(this.carte).bindPopup('Enigme à rajouter');
-                marqueurs.Pingouin.addTo(this.carte).bindPopup('Enigme à rajouter');
+
+                marqueurs.ChatNoir.addTo(this.carte);
+                marqueurs.ChatAnglais.addTo(this.carte);
+                marqueurs.Laitiere.addTo(this.carte);
+                marqueurs.BarChat.addTo(this.carte);
+                marqueurs.Pingouin.addTo(this.carte);
                 
                 
             }else {
-                
-                
                 this.carte.removeLayer(marqueurs.ChatNoir);
                 this.carte.removeLayer(marqueurs.ChatAnglais);
                 this.carte.removeLayer(marqueurs.Laitiere);
@@ -157,7 +154,24 @@ Vue.createApp({
                 this.carte.removeLayer(marqueurs.Pingouin);
                 
             }
-        }
+        },
+
+        etape_bar_chat() {
+            interieur_popup_barchat  = document.createElement('div');
+            interieur_popup_barchat.innerHTML = `
+            <form id="popup-form">
+                <p> Le bar a chat a besoin de lait ! aller le chercher esclaves mouahah <p>
+                <button>ramener le lait</button>
+            </form>
+            `;
+
+            marqueurs.BarChat.bindPopup(interieur_popup_barchat);
+            
+
+            // faire une fonction ici en mode mettre le bouton en grisé comme dans exo twitter si objet laitieère pas dans inventaire
+
+        },
+
 
         /*lancer_chrono() {
             console.time()

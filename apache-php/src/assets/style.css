@@ -47,7 +47,7 @@ body {
     background-color: rgb(128, 147, 228);
     border: solid 4px rgb(149, 183, 255);
     border-radius: 10px;
-    z-index: 9999; /* pour le mettre tout au dessus dessus la carte même*/
+    z-index: 600; /* pour le mettre tout au dessus dessus la carte même*/
 }
 #buttonss {
     margin: 0 auto;
@@ -59,7 +59,13 @@ body {
 #map {
     columns : 1;
     height: 600px;
+    z-index: 10;
 }
+
+.leaflet-popup-pane {
+    z-index: 1000 !important;
+}
+
 #inventaire {
     font-family: 'Acme', sans-serif;
     columns : 2;
