@@ -33,14 +33,7 @@ Vue.createApp({
 
     
         
-        //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
-        this.marker_chat_noir = L.marker([48.887449969768255, 2.338990097188664],{icon: L.icon({iconUrl: 'assets/images/chat.png',iconSize: [60, 100],popupAnchor: [0, -90]})});
-        this.marker_laitiere = L.marker([52.36057417931601, 4.885218799816946],{icon: L.icon({iconUrl: 'assets/images/laitiere.png',iconSize: [60, 90],popupAnchor: [0, -90]})});
-        this.marker_bar_chat = L.marker([48.85594365100632, 2.37180140864734],{icon: L.icon({iconUrl: 'assets/images/bar_chat.png',iconSize: [60, 70],popupAnchor: [0, -90]})});
-        this.marker_pingouin = L.marker([51.535496530129286, -0.15251644806522746],{icon: L.icon({iconUrl: 'assets/images/pingouin.png',iconSize: [60, 70],popupAnchor: [0, -90]})});
-        this.marker_chat_anglais = L.marker([48.636260096802594, -1.511399216963666],{icon: L.icon({iconUrl: 'assets/images/chat_anglais.png',iconSize: [60, 70],popupAnchor: [0, -90]})});
-        // PEUT ETRE METTRE TOUT LES OBJETS DANS UN BOUVLE ET BOUCLER DESSUS POUR AFFICHAGE (C'EST DU BONUS JE PENSE)
-
+        
 
         this.polygon1 = L.polygon([
             [49.60285160319774, 2.4396040741859237],
@@ -109,6 +102,7 @@ Vue.createApp({
 
         ajouter_objets() { 
               //points.clearLayers();
+              marqueurs = {}; //initialise la liste de marqueur
               fetch('http://localhost:1234/api/objets')
               .then(function (reponseHttp) {
                 return reponseHttp.json();
@@ -117,7 +111,17 @@ Vue.createApp({
               .then(function (result) {
                 // result (le résultat au format JSON: un objet JS)
                 console.log(result)
-                //points.addData(result);                
+                //points.addData(result); 
+                //les objets doivent avec d autrea ttribut à mettre dans data par exemple son nom etc ...
+                result.objets.forEach((objet) => {
+                    marqueur = L.marker([objet.latitude, objet.longitude],{icon: L.icon({iconUrl: objet.icone, iconSize: objet.taille_objet ,popupAnchor: [0, -90]})});
+                    marqueurs[objet.name] = Vue.markRaw(marqueur); //range le marqueur dans l'objet marqueurs
+
+                })
+                console.log(marqueurs)
+                console.log(marqueurs.ChatAnglais)
+        // PEUT ETRE METTRE TOUT LES OBJETS DANS UN BOUVLE ET BOUCLER DESSUS POUR AFFICHAGE (C'EST DU BONUS JE PENSE)
+               
               }) 
           },
 
@@ -126,18 +130,24 @@ Vue.createApp({
         afficheobjetzoom(){
             /*var zoom_carte=this.carte.getZoom()*/
             if (this.carte.getZoom() > 13){
-                this.marker_chat_anglais.addTo(this.carte).bindPopup('Enigme à rajouter');
-                this.marker_chat_noir.addTo(this.carte).bindPopup('Enigme à rajouter');
-                this.marker_laitiere.addTo(this.carte).bindPopup('Enigme à rajouter');
-                this.marker_bar_chat.addTo(this.carte).bindPopup('Enigme à rajouter');
-                this.marker_pingouin.addTo(this.carte).bindPopup('Enigme à rajouter');
+                
+                
+                marqueurs.ChatNoir.addTo(this.carte).bindPopup('Enigme à rajouter');
+                marqueurs.ChatAnglais.addTo(this.carte).bindPopup('Enigme à rajouter');
+                marqueurs.Laitiere.addTo(this.carte).bindPopup('Enigme à rajouter');
+                marqueurs.BarChat.addTo(this.carte).bindPopup('Enigme à rajouter');
+                marqueurs.Pingouin.addTo(this.carte).bindPopup('Enigme à rajouter');
+                
                 
             }else {
-                this.carte.removeLayer(this.marker_chat_anglais);
-                this.carte.removeLayer(this.marker_chat_noir);
-                this.carte.removeLayer(this.marker_laitiere);
-                this.carte.removeLayer(this.marker_bar_chat);
-                this.carte.removeLayer(this.marker_pingouin);
+                
+                
+                this.carte.removeLayer(marqueurs.ChatNoir);
+                this.carte.removeLayer(marqueurs.ChatAnglais);
+                this.carte.removeLayer(marqueurs.Laitiere);
+                this.carte.removeLayer(marqueurs.BarChat);
+                this.carte.removeLayer(marqueurs.Pingouin);
+                
             }
         
 

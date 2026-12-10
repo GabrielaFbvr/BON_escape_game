@@ -24,7 +24,7 @@ Flight::route('GET /api/objets', function () {
     $db = Flight::get('db');
     // avant : $results = mysqli_query($link, "SELECT ...");
     $objets = $db->query("SELECT id, name, geom, minzoomvisible, icone, latitude, longitude, taille_objet, position_objet, depart FROM points")->fetchAll(PDO::FETCH_ASSOC);
-    Flight::json(['objets' => $objets]);
+    
     // doit renvoyer du JSON pour etre lisible en javascrpit
 
      #correction encodage des nombres
@@ -36,7 +36,7 @@ Flight::route('GET /api/objets', function () {
     $objet['taille_objet'] = array_map('floatval',explode(',', trim($objet['taille_objet'], '{}')));
     $objet['position_objet'] = array_map('floatval',explode(',', trim($objet['position_objet'], '{}')));
     };
-
+    Flight::json(['objets' => $objets]);
 
 });
 
