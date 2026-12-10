@@ -16,17 +16,16 @@
 </head>
 
 
-
-
-<p>Pseudo: <input type="text" name="user"> <button>ok</button></p>
-
 <body>
     <div id="entete">
         <h1> Test page web</h1>
         <p class="textentete">Pseudo: {{pseudo}}</p>
         <p class="textentete">Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
-        <p class="textentete">chrono ici</p>
+        <p class="textentete" id="chrono"> 
+            <p v-else> chrono a zero ici</p>
+            <p v-if="partie_commencee"> {{chrono}}</p>
+        </p>
 
 
         <div id="stay" v-if="bouton_initialisation2">
@@ -49,6 +48,7 @@
 
     <div id="aaaaa">
         <div id="inventaire">
+            <p id="titre_inventaire">Inventaire</p>
             <li>obj1 :
                 <img src="assets/images/pingouin.png" width="<?=120?>" height="<?=120?>" ></img>
             </li>
@@ -69,18 +69,6 @@
             <td>Score :</td>
         </tr>
     </div>
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <script src="assets/javascript.js"></script>

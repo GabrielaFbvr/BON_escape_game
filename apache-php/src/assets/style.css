@@ -69,6 +69,10 @@ body {
     justify-content: space-around;
 }
 
+#titre_inventaire {
+    margin: 0 10px;
+    color: rgb(0, 0, 0);
+}
 li {
     list-style: none;
     width : 120px;
