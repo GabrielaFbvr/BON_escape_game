@@ -12,6 +12,7 @@ Vue.createApp({
             pseudo: '',
             triche:false,
             bouton_initialisation:true,  /* on met une valeur False à cette variable pour pouvoir afficher le bloc de texte qui explique l'escape game */
+            bouton_initialisation2:true,
         };
     },
 
@@ -90,7 +91,6 @@ Vue.createApp({
 
 
     computed: {
-
     },
 
 
@@ -103,6 +103,10 @@ Vue.createApp({
             }
         }
         ,
+
+        cache_bloc_depart2(){
+            this.bouton_initialisation2 = false
+        },
         cache_bloc_depart(){
             this.bouton_initialisation = false
         },
@@ -139,9 +143,8 @@ Vue.createApp({
                 this.carte.removeLayer(this.marker_bar_chat);
                 this.carte.removeLayer(this.marker_pingouin);
             }
-        
-
         }
+
     },
 
 }).mount('#entete');
