@@ -26,6 +26,18 @@ Flight::route('GET /api/objets', function () {
     $objets = $db->query("SELECT id, name, geom, minzoomvisible, icone, latitude, longitude, taille_objet, position_objet, depart FROM points")->fetchAll(PDO::FETCH_ASSOC);
     Flight::json(['objets' => $objets]);
     // doit renvoyer du JSON pour etre lisible en javascrpit
+
+     #correction encodage des nombres
+    foreach ($objets as &$objet) {
+    $objet['id']        = (int)$objet['id'];
+    $objet['latitude']  = (float)$objet['latitude'];
+    $objet['longitude'] = (float)$objet['longitude'];
+    $objet['minzoomvisible'] = (int)$objet['minzoomvisible'];
+    $objet['taille_objet'] = array_map('floatval',explode(',', trim($objet['taille_objet'], '{}')));
+    $objet['position_objet'] = array_map('floatval',explode(',', trim($objet['position_objet'], '{}')));
+    };
+
+
 });
 
 
@@ -48,8 +60,9 @@ Flight::route('GET /api/objets/@id', function ($id) {
     $objetid['latitude']  = (float)$objetid['latitude'];
     $objetid['longitude'] = (float)$objetid['longitude'];
     $objetid['minzoomvisible'] = (int)$objetid['minzoomvisible'];
-    $objetid['taille_objet'] = json_decode($objetid['taille_objet']);
-    //$objetid['position_objet'] = (pg_array_vers_floats)$objetid['position_objet'];
+    $objetid['taille_objet'] = array_map('floatval',explode(',', trim($objetid['taille_objet'], '{}')));
+    $objetid['position_objet'] = array_map('floatval',explode(',', trim($objetid['position_objet'], '{}')));
+
 
 
     Flight::json(['objetid' => $objetid]);
