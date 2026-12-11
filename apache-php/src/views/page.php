@@ -22,14 +22,7 @@
         <p class="textentete">Pseudo: {{pseudo}}</p>
         <p class="textentete">Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
-    
-        <p id="chrono"> 
-            <?php if ($user) {?> 
-                <p class="textentete" v-if="partie_commencee"> {{chrono}}</p>
-            <?php } else {?> 
-                <p class="textentete"> 00:00 </p>
-            <?php } ?> 
-        </p>
+        
 
 
         <div id="stay" v-if="bouton_initialisation2">
@@ -49,7 +42,7 @@
 
     </div>
 
-
+    
     <div id="aaaaa">
         <div id="inventaire">
             <p id="titre_inventaire">Inventaire</p>
