@@ -173,14 +173,16 @@ Vue.createApp({
         },
 
 
-        /*lancer_chrono() {
-            console.time()
+        lancer_chrono() {
+            var a = time()
+            this.chrono = a
+            /*
             this.chrono = time()
             if (this.partie_finie=true){
                 consol.timeEnd()
                 this.chrono = timeEnd()
-            }
-        }*/
+            }*/
+        }
 
     },
 
