@@ -16,6 +16,8 @@ Vue.createApp({
             chrono : '',
             partie_commencee: false,
             partie_finie: false,
+            lait : false,
+            plume : false,
         };
     },
 
@@ -156,6 +158,21 @@ Vue.createApp({
                 
             }
         },
+
+        /*
+        ajouter_inventaire(){
+            if(addEventListener(type, listener) AND addEventListener(type, listener)){
+                this.lait = true
+            }
+            if(){
+                this.plume = true
+            }
+        },*/
+        
+        /*
+        addEventListener()
+        supprimer_inventaire(){
+        },*/
 
         etape_bar_chat() {
             interieur_popup_barchat  = document.createElement('div');

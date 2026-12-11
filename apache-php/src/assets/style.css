@@ -75,6 +75,10 @@ body {
     justify-content: space-around;
 }
 
+#img_inv{
+    margin: 0 10px;
+}
+
 #titre_inventaire {
     margin: 0 10px;
     color: rgb(0, 0, 0);

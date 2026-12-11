@@ -22,6 +22,7 @@
         <p class="textentete">Pseudo: {{pseudo}}</p>
         <p class="textentete">Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
+    
         <p id="chrono"> 
             <?php if ($user) {?> 
                 <p class="textentete" v-if="partie_commencee"> {{chrono}}</p>
@@ -52,15 +53,19 @@
     <div id="aaaaa">
         <div id="inventaire">
             <p id="titre_inventaire">Inventaire</p>
-            <li>obj1 :
-                <img src="assets/images/pingouin.png" width="<?=120?>" height="<?=120?>" ></img>
+            <li>objet inutile :
             </li>
-            <li>obj2 :
-                <img src="assets/images/plumes.png" width="<?=120?>" height="<?=120?>" ></img>
+            <li>obj1 :
+                <div class="img_inv" v-if="lait">
+                    <img src="assets/images/pingouin.png" width="<?=100?>" height="<?=100?>" ></img>
+                </div>
+            </li>
+            <li>obj2:
+                <div class="img_inv" v-if="plume">
+                <img src="assets/images/plumes.png" width="<?=100?>" height="<?=100?>" ></img>
+                </div>
             </li>
             <li>obj3 :
-            </li>
-            <li>obj4 :
             </li>
         </div>
         <div id="map"></div>
