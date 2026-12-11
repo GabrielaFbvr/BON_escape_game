@@ -140,7 +140,8 @@ Vue.createApp({
 
         afficheobjetzoom() {
             /*var zoom_carte=this.carte.getZoom()*/
-            if (this.carte.getZoom() > 13){
+            if (this.carte.getZoom() > 13){ 
+                //A MODIFIER POUR PAS QUE RÉAPPARIASE SI DANS INVENTAIRE
 
                 marqueurs.ChatNoir.addTo(this.carte);
                 marqueurs.ChatAnglais.addTo(this.carte);
@@ -189,23 +190,31 @@ Vue.createApp({
             // faire une fonction ici en mode mettre le bouton en grisé comme dans exo twitter si objet laitieère pas dans inventaire
         },
 
-        /*
+        
         etape_laitiere(){
-            
-
-            interieur_popup_laitiere  = document.createElement('div');
+            var interieur_popup_laitiere  = document.createElement('div');
             interieur_popup_laitiere.innerHTML = `
-            <form id="popup-form">
-                <p> Le bar a chat a besoin de lait ! aller le chercher esclaves mouahah <p>
-                <button>ramener le lait</button>
+            <form> 
+                <p> C'est moi la liatière hihi !  <p>
+                <button type="submit">récupérer l'objet</button>
             </form>
             `;
 
+            interieur_popup_laitiere
+                .querySelector('form')
+                .addEventListener('submit', (event) => {
+                    event.preventDefault(); //evite de recharger la page mais poue le innerhtml
+                    this.cache_objet('Laitiere');
+                    //recuperer_inventaire(truc)
+                });
+
             marqueurs.Laitiere.bindPopup(interieur_popup_laitiere);
-            ;
 
         },
-        */
+        cache_objet(truc_a_cacher){;
+                this.carte.removeLayer(marqueurs[truc_a_cacher]);
+            },
+        
 
         /*
         recuperer_inventaire(truc){
