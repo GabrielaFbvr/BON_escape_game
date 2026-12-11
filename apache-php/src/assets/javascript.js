@@ -129,6 +129,7 @@ Vue.createApp({
                  // appel ces méthodse juste après pour que les objets soit créer avant 
                 this.afficheobjetzoom();
                 this.etape_bar_chat();
+                this.etape_laitiere();
                
               }) ;
           },
@@ -169,9 +170,31 @@ Vue.createApp({
             
 
             // faire une fonction ici en mode mettre le bouton en grisé comme dans exo twitter si objet laitieère pas dans inventaire
-
         },
 
+        /*
+        etape_laitiere(){
+            
+
+            interieur_popup_laitiere  = document.createElement('div');
+            interieur_popup_laitiere.innerHTML = `
+            <form id="popup-form">
+                <p> Le bar a chat a besoin de lait ! aller le chercher esclaves mouahah <p>
+                <button>ramener le lait</button>
+            </form>
+            `;
+
+            marqueurs.Laitiere.bindPopup(interieur_popup_laitiere);
+            ;
+
+        },
+        */
+
+        /*
+        recuperer_inventaire(truc){
+   
+        }
+        */
 
         /*lancer_chrono() {
             console.time()
