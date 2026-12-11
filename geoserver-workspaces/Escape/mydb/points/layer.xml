@@ -1,0 +1,16 @@
+<layer>
+  <name>points</name>
+  <id>LayerInfoImpl--234ca98b:1a23bffad50:-7ffa</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl--53751c79:1a22e52f8d7:-8000</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl--234ca98b:1a23bffad50:-7ffb</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-12-03 14:41:28.861 UTC</dateCreated>
+</layer>
