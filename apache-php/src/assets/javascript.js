@@ -54,7 +54,7 @@ Vue.createApp({
             [49.60285160319774, 2.4396040741859237],
             [49.47789283551137, 2.0000133210822413],
             [49.60285160319774, 2.4396040741859237],
-        ]).addTo(this.carte);
+        ]);
 
         this.polygon2 = L.polygon([
             [49.77792848009593, 4.245582817215483],
@@ -62,7 +62,7 @@ Vue.createApp({
             [49.38049729530691, 6.065897412701755],
             [50.456319848345785, 2.75272577386003],
             [50.15234833425292, 2.6638091206601664],
-            ]).addTo(this.carte);
+            ]);
 
         this.polygone3 = L.polygon([
             [49.38049729530691, 6.065897412701755],
@@ -80,7 +80,7 @@ Vue.createApp({
             [50.818487708133034, 3.15649627156976],
             [50.456319848345785, 2.75272577386003],
             [49.38049729530691, 6.065897412701755],
-            ]).addTo(this.carte);
+            ]);
 
 
         // pour écouter le niveau de zoom à chaque changement et l'envoie à la focntion:
@@ -132,6 +132,7 @@ Vue.createApp({
                 this.afficheobjetzoom();
                 this.etape_bar_chat();
                 this.etape_laitiere();
+                
                
               }) ;
           },
@@ -145,11 +146,15 @@ Vue.createApp({
 
                 marqueurs.ChatNoir.addTo(this.carte);
                 marqueurs.ChatAnglais.addTo(this.carte);
-                marqueurs.Laitiere.addTo(this.carte);
                 marqueurs.BarChat.addTo(this.carte);
-                marqueurs.Pingouin.addTo(this.carte);
                 
-                
+                if (this.lait === false){ //mettre lait à true si dans inventaire
+                    marqueurs.Laitiere.addTo(this.carte);
+                };
+                if (this.plume === false){
+                    marqueurs.Pingouin.addTo(this.carte);
+                } ;              
+ 
             }else {
                 this.carte.removeLayer(marqueurs.ChatNoir);
                 this.carte.removeLayer(marqueurs.ChatAnglais);
@@ -175,19 +180,34 @@ Vue.createApp({
         supprimer_inventaire(){
         },*/
 
+
+
         etape_bar_chat() {
-            interieur_popup_barchat  = document.createElement('div');
+            var interieur_popup_barchat  = document.createElement('div');
             interieur_popup_barchat.innerHTML = `
             <form id="popup-form">
                 <p> Le bar a chat a besoin de lait ! aller le chercher esclaves mouahah <p>
-                <button>ramener le lait</button>
+                <button ${!this.lait ? 'disabled' : ''} >ramener le lait</button>
             </form>
             `;
 
-            marqueurs.BarChat.bindPopup(interieur_popup_barchat);
-            
+            var interieur_popup_barchat2  = document.createElement('div');
+            interieur_popup_barchat2.innerHTML = `
+            <p> Super vous avez réussit à nous rendre heureux pour la suite faite un autre ami à besoin d'aide trouver le en haut d'une fameuse colline de Paris !
+            PS : vous venez de débloquer une zone on se demande bien ce que ça veut dire ...  <p>
+            `;
 
-            // faire une fonction ici en mode mettre le bouton en grisé comme dans exo twitter si objet laitieère pas dans inventaire
+            interieur_popup_barchat
+                .querySelector('form')
+                .addEventListener('submit', (event) => {
+                    event.preventDefault(); //evite de recharger la page mais pour le innerhtml
+                    this.polygon1.addTo(this.carte);
+                    //supprimer_inventaire(lait)
+                    marqueurs.BarChat.bindPopup(interieur_popup_barchat2);
+                    this.etape_chat_noir()
+                });
+
+            marqueurs.BarChat.bindPopup(interieur_popup_barchat);
         },
 
         
@@ -216,11 +236,64 @@ Vue.createApp({
             },
         
 
-        /*
-        recuperer_inventaire(truc){
-   
-        }
-        */
+        etape_chat_noir() {
+            var interieur_popup_chatnoir  = document.createElement('div');
+            interieur_popup_chatnoir.innerHTML = `
+            <form id="popup-form">
+                <p> Bouhhh je suis tout triste et je m'ennuie j'aurai bien besoin d'un jouet , 
+                quelle que chose de léger avec une odeur alléchante venant de la capitale du pays .... <p>
+                <button ${!this.plume ? 'disabled' : ''} >ramener de quoi me divertir </button>
+            </form>
+            `;
+
+            var interieur_popup_chatnoir2  = document.createElement('div');
+            interieur_popup_chatnoir2.innerHTML = `
+            <p> Super avec ce jouet je vais pouvoir bien m'amusez vous n'allez pas y croire mais j'ai un autre ami 
+            qui a besoin d'aide il s'est égaré en voulant retourné à sa patrie natale, il fixe la mer depuis un lieu 
+            soumis à moult dispute quant à son appartenance. cependant j'ai entendu dire qu'il se régalait de délicieux breuvage 
+            à base de pommes ...  <p>
+            `;
+
+            interieur_popup_chatnoir
+                .querySelector('form')
+                .addEventListener('submit', (event) => {
+                    event.preventDefault(); //evite de recharger la page mais pour le innerhtml
+                    this.polygon2.addTo(this.carte);
+                    //supprimer_inventaire(plume)
+                    marqueurs.ChatNoir.bindPopup(interieur_popup_chatnoir2);
+                    this.etape_chat_anglais();
+                });
+
+            marqueurs.ChatNoir.bindPopup(interieur_popup_chatnoir);
+        },
+
+        etape_zoo(){
+
+
+        },
+
+        etape_chat_anglais(){
+            var interieur_popup_chatanglais  = document.createElement('div');
+            interieur_popup_chatanglais.innerHTML = `
+            <form id="popup-form">
+                <p> Give me the password and I shall give you access to the last area that would allow you to win!
+                I am a little deaf so you sould speak LOUD and in my mother tongue ! 
+                What noise most of the being you met do ? <p>
+                <input type="text" name="id1">
+                <input type="text" name="id2">
+                <input type="text" name="id3">
+                <input type="text" name="id4">
+                <button > OK </button>
+            </form>
+            `;
+            marqueurs.ChatAnglais.bindPopup(interieur_popup_chatanglais);
+
+        },
+
+
+
+
+
 
         lancer_chrono() {
             var a = time()
