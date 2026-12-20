@@ -13,7 +13,10 @@ Vue.createApp({
             triche:false,
             bouton_initialisation:true,  /* on met une valeur False à cette variable pour pouvoir afficher le bloc de texte qui explique l'escape game */
             bouton_initialisation2:true,
-            chrono : '',
+            secondes : '0',
+            minutes : '0',
+            chrono : '00:00',
+            //lancer : page.getElementById('bouton_debut'),
             partie_commencee: false,
             partie_finie: false,
             lait : false,
@@ -103,9 +106,25 @@ Vue.createApp({
         }
         ,
 
+        lancer_chrono() {
+            setInterval (() => {
+                secondes += 1
+                if (secondes > 60){
+                    minutes += 1
+                    secondes = 0
+                }
+                //passer affichage chrono=2:4 en chrono=02:04 si on est à moins de 10 secondes ou 10 minutes
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                secondes = secondes < 10 ? "0" + secondes : secondes;
+                this.chrono = minutes + ":" + secondes; 
+            },1000);
+        },
+        //lancer.addEventListener('click', lancer_chrono),
+        //page.getElementById('bouton_debut').addEventListener('click', lancer_chrono)
+
         cache_bloc_depart2(){
             this.bouton_initialisation2 = false;
-            this.partie_commencee = true
+            this.partie_commencee = true;
         },
         cache_bloc_depart(){
             this.bouton_initialisation = false
@@ -289,22 +308,6 @@ Vue.createApp({
             marqueurs.ChatAnglais.bindPopup(interieur_popup_chatanglais);
 
         },
-
-
-
-
-
-
-        lancer_chrono() {
-            var a = time()
-            this.chrono = a
-            /*
-            this.chrono = time()
-            if (this.partie_finie=true){
-                consol.timeEnd()
-                this.chrono = timeEnd()
-            }*/
-        }
 
     },
 

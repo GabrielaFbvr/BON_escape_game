@@ -49,7 +49,7 @@ body {
     border-radius: 10px;
     z-index: 600; /* pour le mettre tout au dessus dessus la carte même*/
 }
-#buttonss {
+#entete .buttonss {
     margin: 0 auto;
     font-family: 'Acme', sans-serif;
     color: rgb(123, 132, 186);
@@ -85,7 +85,7 @@ body {
 }
 li {
     list-style: none;
-    width : 120px;
+    width : 100px;
     height : 120px;
     margin: 0 10px;
     color: rgb(0, 0, 0);

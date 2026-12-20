@@ -22,13 +22,14 @@
         <p class="textentete">Pseudo: {{pseudo}}</p>
         <p class="textentete">Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
-        
-
+        <p id="chrono"> 
+            <p class="textentete"> {{chrono}} </p>
+        </p>
 
         <div id="stay" v-if="bouton_initialisation2">
         <form action=""  @submit.prevent="cache_bloc_depart2() ; ajouter_objets()"> 
         <p> Votre mission: rendre les chats heureux, (indice debut?). L'avenir du monde dépend de vous!</p>
-        <button id="buttonss">Allons sauver le monde!</button>
+        <button class="buttonss" id="bouton_debut">Allons sauver le monde!</button>
         </form>
         </div>
 
@@ -36,7 +37,7 @@
         <!-- ps on pourra rajouter d'autre fonction à lancé ici dans le submit!!!-->
         <form action=""  @submit.prevent="cache_bloc_depart()"> 
         <p> Agent, nos scientifques viennent de décrouvrir que notre planete est menacée.  </p>
-        <button id="buttonss">Suivant</button>
+        <button class="buttonss">Suivant</button>
         </form>
         </div>
 
@@ -47,6 +48,7 @@
         <div id="inventaire">
             <p id="titre_inventaire">Inventaire</p>
             <li>objet inutile :
+                <img src="assets/images/papillon.png" width="<?=100?>" height="<?=100?>" ></img>
             </li>
             <li>obj1 :
                 <div class="img_inv" v-if="lait">
