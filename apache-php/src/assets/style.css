@@ -2,12 +2,16 @@ html {
     margin: 0 auto;
     background-color: rgb(4, 2, 51);
 }
-
 body {
     margin: 0 auto;
     display: grid;
     grid-template-rows:  75px 1fr;
 }
+
+h1{
+    color: rgb(41, 56, 192);
+}
+
 #entete {
     grid-row: 1;
     max-height : 100px;
@@ -28,7 +32,7 @@ body {
     color: rgb(149, 183, 255);
 }
 
-#aaaaa {
+#corps_central {
     grid-row : 2;
     display: grid;
     grid-template-columns: 150px 1fr;
@@ -66,6 +70,9 @@ body {
     z-index: 1000 !important;
 }
 
+
+/* ------------------------------------------------------------------------------*/
+/* -------------------------- Pour l'inventaire ---------------------------------*/
 #inventaire {
     font-family: 'Acme', sans-serif;
     columns : 2;
@@ -83,6 +90,7 @@ body {
     margin: 0 10px;
     color: rgb(0, 0, 0);
 }
+
 li {
     list-style: none;
     width : 100px;
@@ -93,6 +101,8 @@ li {
     border: solid 4px rgb(10, 10, 108);
 }
 
+/* ------------------------------------------------------------------------------*/
+/* -------------------- Pour le tableau des scores ------------------------------*/
 #top10 {
     position: fixed;
     bottom: 20px;
@@ -106,22 +116,21 @@ li {
     border-radius: 10px;
     z-index: 600; /* pour le mettre tout au dessus dessus la carte même*/
 }
+
 table {
   border-collapse: collapse; /* bordures jointes */
-  width: 400px;
-  margin: 20px auto;
+  width: auto;
+  margin: auto;
 }
+
 th, td {
   border: 1px solid #ccc;
   padding: 8px;
   text-align: center;
 }
+
 th {
   background-color: #f2f2f2;
   font-weight: bold;
 }
-
-h1{
-    color: rgb(41, 56, 192);
-}
-
+/* ------------------------------------------------------------------------------*/

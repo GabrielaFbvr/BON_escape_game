@@ -47,7 +47,7 @@
     </div>
 
     
-    <div id="aaaaa">
+    <div id="corps_central">
         <div id="inventaire">
             <p id="titre_inventaire">Inventaire</p>
             <li>objet inutile :
@@ -58,7 +58,7 @@
                     <img src="assets/images/lait.png" width="<?=100?>" height="<?=100?>" ></img>
                 </div>
             </li>
-            <li>obj2:
+            <li>obj2 :
                 <div class="img_inv" v-if="plume">
                     <img src="assets/images/plumes.png" width="<?=100?>" height="<?=100?>" ></img>
                 </div>
@@ -86,9 +86,6 @@
             </tr>
         </tbody>
     </table>
-
-
-
 
 
 </div>    
