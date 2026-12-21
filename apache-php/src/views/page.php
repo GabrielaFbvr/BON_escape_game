@@ -18,8 +18,8 @@
 
 <body>
     <div id="entete">
-        <h1> Test page web</h1>
-        <p class="textentete">Pseudo: {{pseudo}}</p>
+        <h1> Escape Game </h1>
+        <p class="textentete">Pseudo : {{pseudo}}</p>
         <p class="textentete">Triche : <input id="triche" type="checkbox" v-model="triche" @change="tricheactive"></p> 
         
         <p id="chrono"> 
@@ -29,7 +29,7 @@
         <div id="stay" v-if="bouton_initialisation2">
         <form action=""  @submit.prevent="cache_bloc_depart2() ; ajouter_objets()"> 
         <p> Votre mission: rendre les chats heureux, (indice debut?). L'avenir du monde dépend de vous!</p>
-        <button class="buttonss" id="bouton_debut">Allons sauver le monde!</button>
+        <button class="buttonss" id="bouton_debut" onclick="lancer_chrono()" >Allons sauver le monde!</button>
         </form>
         </div>
 
@@ -67,11 +67,20 @@
     </div>
 
     <div id="top10">
-        <tr>
-            <td>Username :</td>
-            <td>Score :</td>
-        </tr>
-    </div>
+    <table>
+        <thead>
+            <tr>
+                <th> Username </th>
+                <th> Score </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td> Cat4242 </td>
+                <td> 42:42 </td>
+            </tr>
+        </tbody>
+    </table>
 
 
 <script src="assets/javascript.js"></script>

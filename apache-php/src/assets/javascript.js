@@ -107,7 +107,7 @@ Vue.createApp({
         ,
 
         lancer_chrono() {
-            setInterval (() => {
+            ID_interval = setInterval (() => {
                 secondes += 1
                 if (secondes > 60){
                     minutes += 1
@@ -116,8 +116,10 @@ Vue.createApp({
                 //passer affichage chrono=2:4 en chrono=02:04 si on est à moins de 10 secondes ou 10 minutes
                 minutes = minutes < 10 ? "0" + minutes : minutes;
                 secondes = secondes < 10 ? "0" + secondes : secondes;
-                this.chrono = minutes + ":" + secondes; 
+                this.chorno = minutes + ":" + secondes;
+                console.log(this.chrono)
             },1000);
+            // if () { clearInterval(ID_interval) }
         },
         //lancer.addEventListener('click', lancer_chrono),
         //page.getElementById('bouton_debut').addEventListener('click', lancer_chrono)
