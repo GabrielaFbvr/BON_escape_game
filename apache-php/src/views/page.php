@@ -17,6 +17,9 @@
 
 
 <body>
+
+<div id='app'>
+
     <div id="entete">
         <h1> Test page web</h1>
         <p class="textentete">Pseudo: {{pseudo}}</p>
@@ -50,19 +53,21 @@
             </li>
             <li>obj1 :
                 <div class="img_inv" v-if="lait">
-                    <img src="assets/images/pingouin.png" width="<?=100?>" height="<?=100?>" ></img>
+                    <img src="assets/images/lait.png" width="<?=100?>" height="<?=100?>" ></img>
                 </div>
             </li>
             <li>obj2:
                 <div class="img_inv" v-if="plume">
-                <img src="assets/images/plumes.png" width="<?=100?>" height="<?=100?>" ></img>
+                    <img src="assets/images/plumes.png" width="<?=100?>" height="<?=100?>" ></img>
                 </div>
             </li>
             <li>obj3 :
             </li>
         </div>
-        <div id="map"></div>
+    <div id="map"></div>
     </div>
+
+    
 
     <div id="top10">
         <tr>
@@ -71,6 +76,11 @@
         </tr>
     </div>
 
+
+
+
+
+</div>    
 
 <script src="assets/javascript.js"></script>
 </body>
