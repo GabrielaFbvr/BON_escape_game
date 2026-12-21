@@ -21,6 +21,8 @@ Vue.createApp({
             partie_finie: false,
             lait : false,
             plume : false,
+            laitiere_fait : false,
+            zoo_fait : false,
         };
     },
 
@@ -188,13 +190,14 @@ Vue.createApp({
 
         /*
         ajouter_inventaire(){
-            if(addEventListener(type, listener) AND addEventListener(type, listener)){
+            if(this.laitiere_fait === true){
                 this.lait = true
             }
-            if(){
+            if(this.zoo_fait === true){
                 this.plume = true
             }
-        },*/
+        },
+        */
         
         /*
         addEventListener()
@@ -207,7 +210,7 @@ Vue.createApp({
             var interieur_popup_barchat  = document.createElement('div');
             interieur_popup_barchat.innerHTML = `
             <form id="popup-form">
-                <p> Le bar a chat a besoin de lait ! aller le chercher esclaves mouahah <p>
+                <p> Le bar a chat a besoin de lait ! aller en chercher pour celà vous devrez trouver une peinture reconnu susceptible de m'aider pensez a fouiller dans le pays de l'eau <p>
                 <button ${!this.lait ? 'disabled' : ''} >ramener le lait</button>
             </form>
             `;
@@ -223,12 +226,20 @@ Vue.createApp({
                 .addEventListener('submit', (event) => {
                     event.preventDefault(); //evite de recharger la page mais pour le innerhtml
                     this.polygon1.addTo(this.carte);
+                    this.lait = false
                     //supprimer_inventaire(lait)
                     marqueurs.BarChat.bindPopup(interieur_popup_barchat2);
-                    this.etape_chat_noir()
+                    this.etape_chat_noir();
+                    this.etape_zoo();
                 });
 
             marqueurs.BarChat.bindPopup(interieur_popup_barchat);
+
+            // regarde à chaque ouverture du pop up si this.lait change
+            var bouton_ramener_lait = interieur_popup_barchat.querySelector('button');
+            marqueurs.BarChat.on('popupopen', () => {
+            bouton_ramener_lait.disabled = !this.lait;
+            });
         },
 
         
@@ -246,7 +257,9 @@ Vue.createApp({
                 .addEventListener('submit', (event) => {
                     event.preventDefault(); //evite de recharger la page mais poue le innerhtml
                     this.cache_objet('Laitiere');
-                    //recuperer_inventaire(truc)
+                    this.laitiere_fait=true ; 
+                    this.lait = true; //montre l'image dans l'inventaire
+                    
                 });
 
             marqueurs.Laitiere.bindPopup(interieur_popup_laitiere);
@@ -282,13 +295,34 @@ Vue.createApp({
                     this.polygon2.addTo(this.carte);
                     //supprimer_inventaire(plume)
                     marqueurs.ChatNoir.bindPopup(interieur_popup_chatnoir2);
-                    this.etape_chat_anglais();
+                    //this.etape_chat_anglais();
                 });
 
             marqueurs.ChatNoir.bindPopup(interieur_popup_chatnoir);
+
+
+            // regarde à chaque ouverture du pop up si this.plume change
+            var bouton_ramener_plume = interieur_popup_chatnoir.querySelector('button');
+            marqueurs.ChatNoir.on('popupopen', () => {
+            bouton_ramener_plume.disabled = !this.plume;
+            });
+
         },
 
         etape_zoo(){
+            var interieur_popup_zoo  = document.createElement('div');
+            interieur_popup_zoo.innerHTML = `
+            <form id="popup-form">
+                <p> Vous vous apprétez à rentrer dans le zoo dommage il vous faut une clef pour rentrer, le truc c'est qu'elle a été oublié dans une école ... <p>
+                <input type="text" name="clef1">
+                <input type="text" name="clef2">
+                <input type="text" name="clef3">
+                <input type="text" name="clef4">
+                <button > ouvrir le zoo </button>
+            </form>
+            `;
+            marqueurs.Pingouin.bindPopup(interieur_popup_zoo);
+
 
 
         },
@@ -313,7 +347,7 @@ Vue.createApp({
 
     },
 
-}).mount('#entete');
+}).mount('#app');
 
 
 //<p>Pseudo: <input type="text" name="pseudo"> <button>ok</button></p>
