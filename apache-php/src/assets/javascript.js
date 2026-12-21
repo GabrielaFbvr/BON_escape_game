@@ -205,6 +205,7 @@ Vue.createApp({
                 .addEventListener('submit', (event) => {
                     event.preventDefault(); //evite de recharger la page mais pour le innerhtml
                     this.polygon1.addTo(this.carte);
+                    this.lait = false
                     //supprimer_inventaire(lait)
                     marqueurs.BarChat.bindPopup(interieur_popup_barchat2);
                     this.etape_chat_noir();
@@ -273,7 +274,6 @@ Vue.createApp({
                     this.polygon2.addTo(this.carte);
                     //supprimer_inventaire(plume)
                     marqueurs.ChatNoir.bindPopup(interieur_popup_chatnoir2);
-                    this.lait = false
                     //this.etape_chat_anglais();
                 });
 
