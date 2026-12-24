@@ -2,7 +2,7 @@
 //____________________________________________________________________________________________________________
 
 /*
-ATTENTION TOUT CE QU'ON VEUX ETRE IMPACTÉ PAR VUE DOIT ETRE DANS #ENTETE
+ATTENTION TOUT CE QU'ON VEUX ETRE IMPACTÉ PAR VUE DOIT ETRE DANS #app
 */
 var marqueurs = {};
 
@@ -152,11 +152,14 @@ Vue.createApp({
 
                 });
                  // appel ces méthodse juste après pour que les objets soit créer avant 
+
+
+                
+
                 this.afficheobjetzoom();
                 this.etape_bar_chat();
                 this.etape_laitiere();
                 
-               
               }) ;
           },
 
@@ -170,6 +173,7 @@ Vue.createApp({
                 marqueurs.ChatNoir.addTo(this.carte);
                 marqueurs.ChatAnglais.addTo(this.carte);
                 marqueurs.BarChat.addTo(this.carte);
+                marqueurs.Clef.addTo(this.carte);
                 
                 if (this.lait === false){ //mettre lait à true si dans inventaire
                     marqueurs.Laitiere.addTo(this.carte);
@@ -184,6 +188,7 @@ Vue.createApp({
                 this.carte.removeLayer(marqueurs.Laitiere);
                 this.carte.removeLayer(marqueurs.BarChat);
                 this.carte.removeLayer(marqueurs.Pingouin);
+                this.carte.removeLayer(marqueurs.Clef);
                 
             }
         },
@@ -231,6 +236,7 @@ Vue.createApp({
                     marqueurs.BarChat.bindPopup(interieur_popup_barchat2);
                     this.etape_chat_noir();
                     this.etape_zoo();
+                    this.afficher_clef();
                 });
 
             marqueurs.BarChat.bindPopup(interieur_popup_barchat);
@@ -307,6 +313,27 @@ Vue.createApp({
             bouton_ramener_plume.disabled = !this.plume;
             });
 
+
+        },
+  
+        async afficher_clef(){
+
+            var pre_code_clef = await fetch('/code_zoo', { // pour attendre la réponse du fetch 
+                        method: 'POST',
+                         });
+
+            var resultat = await pre_code_clef.json(); 
+            var code_clef = resultat.mdpclef ;
+
+            var interieur_popup_clef  = document.createElement('div');
+            interieur_popup_clef.innerHTML = `
+                <p id= 'message' > Bravo vous avez trouvé la clef le code est ${code_clef}  <p>
+            `;
+
+            
+            
+            marqueurs.Clef.bindPopup(interieur_popup_clef);
+
         },
 
         etape_zoo(){
@@ -314,6 +341,7 @@ Vue.createApp({
             interieur_popup_zoo.innerHTML = `
             <form id="popup-form">
                 <p> Vous vous apprétez à rentrer dans le zoo dommage il vous faut une clef pour rentrer, le truc c'est qu'elle a été oublié dans une école ... <p>
+                <p> PS écrivez un seul chiffre par boite de réponse<p>
                 <input type="text" name="clef1">
                 <input type="text" name="clef2">
                 <input type="text" name="clef3">
@@ -321,7 +349,55 @@ Vue.createApp({
                 <button > ouvrir le zoo </button>
             </form>
             `;
+
+
+            var interieur_popup_zoo2  = document.createElement('div');
+            interieur_popup_zoo2.innerHTML = `
+            <form id="popup-form">
+                <p> Les portes du zoo sont ouvertes  <p>
+                <button > récupérer jouet </button>
+            </form>
+            `;
+
+
+            var formulaire = interieur_popup_zoo.querySelector('#popup-form');
+            interieur_popup_zoo
+                .querySelector('form')
+                .addEventListener('submit', async (event) => {
+                    event.preventDefault(); //evite de recharger la page mais pour le innerhtml
+                    var code = await fetch('/verif_code_zoo', { // pour attendre la réponse du fetch 
+                        method: 'POST',
+                        body: new FormData(formulaire)
+                         });
+
+                    var resultat = await code.json();       // lit le JSON renvoyé par PHP
+                    if (resultat.valide == true){
+                        marqueurs.Pingouin.bindPopup(interieur_popup_zoo2);
+                    }else{
+                        // efface le formulaire
+                        formulaire.reset();
+                        //rajoute une animation qui secoue le popup
+                        const boite = formulaire.closest('.leaflet-popup-content-wrapper');
+                        boite.classList.add('secoue');
+                        boite.addEventListener('animationend', () => {
+                            boite.classList.remove('secoue');   // pour pouvoir rejouer l'effet
+                        }, { once: true });
+
+                    };  
+                });
+
+
             marqueurs.Pingouin.bindPopup(interieur_popup_zoo);
+
+
+            interieur_popup_zoo2
+                .querySelector('form')
+                .addEventListener('submit', async (event) => {
+                    event.preventDefault(); //evite de recharger la page mais pour le innerhtml
+                    this.cache_objet('Pingouin');
+                    this.plume = true;
+                    
+                });
 
 
 

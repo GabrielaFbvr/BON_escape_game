@@ -6,8 +6,31 @@ require 'flight/autoload.php';
 Flight::set('flight.handle_errors', false);
 
 Flight::route('/', function() {
+
+    
     Flight::render('page');
 });
+
+
+
+
+
+Flight::route('POST /verif_code_zoo', function() {
+
+    $d = Flight::request()->data;
+    $saisie = $d['clef1'] . $d['clef2'] . $d['clef3'] . $d['clef4'];
+
+    Flight::json([ 'valide' => $saisie === '5432']);
+});
+
+
+Flight::route('POST /code_zoo', function() {
+    $mdpclef = '5432';
+    Flight::json(['mdpclef' => $mdpclef]);
+});
+
+
+
 
 
 // s'apparente a LInk mais on ne peut pas l'utiliser ici 
@@ -51,6 +74,7 @@ Flight::route('GET /api/objets/@id', function ($id) {
     mysqli_stmt_execute($results2);
     $results3 = mysqli_stmt_get_result($results2);
     */
+
     $pre_objet = $db->prepare("SELECT id, name, minzoomvisible, icone, latitude, longitude, taille_objet, position_objet, depart FROM points WHERE id = :id");
     $pre_objet->execute([':id' => (int)$id]); // pour bien avoir un chiffre et pas "chiffre"
     $objetid = $pre_objet->fetch(PDO::FETCH_ASSOC);
@@ -71,6 +95,7 @@ Flight::route('GET /api/objets/@id', function ($id) {
     //rajouter un gestion si id donné pas compris dans la bdd ?
 
 });
+
 
 
 

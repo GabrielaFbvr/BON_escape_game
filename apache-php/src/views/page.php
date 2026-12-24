@@ -31,7 +31,7 @@
 
         <div id="stay" v-if="bouton_initialisation2">
         <form action=""  @submit.prevent="cache_bloc_depart2() ; ajouter_objets()"> 
-        <p> Votre mission: rendre les chats heureux, (indice debut?). L'avenir du monde dépend de vous!</p>
+        <p> Votre mission: rendre les chats heureux, rendez vous vers une place iconique de la révolution. L'avenir du monde dépend de vous!</p>
         <button class="buttonss" id="bouton_debut" onclick="lancer_chrono()" >Allons sauver le monde!</button>
         </form>
         </div>
